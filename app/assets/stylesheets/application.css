@@ -10,16 +10,13 @@
  */
 
 .body-layout {
-    margin: 0;
-    min-height: 100vh ;
-    width: 100% !important;
-    display: flex;
+   margin: 0;
+   min-height: 100vh ;
+   width: 100% !important;
+   display: flex;
+   background: linear-gradient(90deg,rgba(61, 121, 145, 1) 0%, rgba(86, 196, 132, 1) 57%, rgba(204, 193, 124, 1) 100%);
  }
 
  .app-addr-searchbar{
-    border-radius: 22px;
- }
-
- .dash-addr-search-btn{
-    
+   border-radius: 22px;
  }

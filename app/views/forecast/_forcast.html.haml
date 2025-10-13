@@ -1,0 +1,51 @@
+.container.mt-5.col-12
+  .row
+    .col-6
+      .card.shadow-sm.p-4.rounded-sm
+        %h4.text-center.text-2xl.font-bold
+          Today
+        %hr.my-1
+        .col-12
+          .row
+            .col-5.text-center
+              %img{:src => "https:#{@forecast['current']['condition']['icon']}", :alt => @forecast['current']['condition']['text'], :width => "80"}
+              %h3.text-xl.mt-2= @forecast['current']['condition']['text']
+            .col-7
+              .grid.grid-cols-2.gap-2.mt-3.text-left
+                .p-2.bg-gray-100.rounded
+                  %span.font-semibold 🌡️ Temp:
+                  = "#{@forecast['current']['temp_c']}°C (Feels like #{@forecast['current']['feelslike_c']}°C)"
+                .p-2.bg-gray-100.rounded
+                  %span.font-semibold 💧 Humidity:
+                  = "#{@forecast['current']['humidity']}%"
+                .p-2.bg-gray-100.rounded
+                  %span.font-semibold 🌬️ Wind:
+                  = "#{@forecast['current']['wind_kph']} km/h"
+                .p-2.bg-gray-100.rounded
+                  %span.font-semibold  Last Updated:
+                  = @forecast['current']['last_updated']
+
+    .col-6
+      .card.shadow-sm.p-4.rounded-sm{style: "max-height:320px;overflow-y:scroll"}
+        %h4.text-center.text-lg.font-bold Forecast
+        %hr.my-1
+        
+        .grid.grid-cols-3.md:grid-cols-3.gap-4
+          - @forecast['forecast']['forecastday'].each do |day|
+            .card.bg-white.shadow-sm.p-3.rounded-sm.text-center
+              .row
+                .col-2
+                  %img{:src => "https:#{day['day']['condition']['icon']}", :alt => day['day']['condition']['text'], :width => "40"}
+                .col-10.d-flex.align-items-center
+                  %span.text-md.font-bold.fw-bold= Date.parse(day['date']).strftime("%A, %b %d")
+              .row.d-flex
+                .col-4
+                  %p.fw-bold= day['day']['condition']['text']
+                .col-4
+                  %p
+                    %strong High:
+                    = "#{day['day']['maxtemp_c']}°C"
+                .col-4
+                  %p
+                    %strong Low:
+                    = "#{day['day']['mintemp_c']}°C"

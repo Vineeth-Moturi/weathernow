@@ -1,0 +1,20 @@
+
+%div.d-flex.col-12.justify-content-center
+  %div.container.col-12.d-flex.justify-content-center.align-items-center{style: ";border-radius:2%;"}
+    -# %div.col-2
+    -#  test
+    %div.col-10
+      %h3.text-center{style: 'color:white;'} WeatherNow
+      = form_with url: forecast_index_path, method: :post, data: { locationiq_key: @locationiq_api_key }  do |f|
+        .row
+          .col-11
+            = f.hidden_field :latitude
+            = f.hidden_field :longitude
+            = f.hidden_field :zip_code
+            = f.text_field :address, placeholder: "Eg. Delhi", class: 'form-control app-addr-searchbar'
+            %ul#autocomplete-results.list-group.position-absolute.col-8{ style: "z-index: 1000; display: none;" }
+          .col-1
+            = f.button "Search", class: "btn btn-outline-success rounded-pill bg-white"
+      - if @forecast.present?
+        = render 'forcast', forcase: @forecast
+
