@@ -41,3 +41,8 @@ spec/
   services/
   controllers/
 ```
+
+
+Application Basic Preview:
+  - ![Image](app/assets/images/001.png)
+  - ![Image](app/assets/images/002.png)
